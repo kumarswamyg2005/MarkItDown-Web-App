@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MarkItDown PDF Converter</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="PDF to Markdown converter">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">MarkItDown</p>
+            <h1>PDF to Markdown</h1>
+          </div>
+          <div class="status-pill" id="serverStatus">Local</div>
+        </header>
+
+        <div class="tool-grid">
+          <section class="upload-pane" aria-labelledby="uploadTitle">
+            <div class="panel-header">
+              <h2 id="uploadTitle">Upload</h2>
+              <span class="filetype">PDF</span>
+            </div>
+
+            <form id="convertForm" class="upload-form">
+              <label class="drop-zone" id="dropZone">
+                <input id="pdfInput" name="pdf" type="file" accept=".pdf,application/pdf" />
+                <span class="drop-icon" aria-hidden="true">PDF</span>
+                <span class="drop-title" id="dropTitle">Choose a PDF</span>
+                <span class="drop-meta" id="dropMeta">No file selected</span>
+              </label>
+
+              <button class="primary-button" id="convertButton" type="submit" disabled>
+                Convert
+              </button>
+            </form>
+
+            <div class="result-strip" id="resultStrip" hidden>
+              <div>
+                <span class="label">Saved</span>
+                <strong id="savedName"></strong>
+              </div>
+              <span id="sizeLabel"></span>
+            </div>
+          </section>
+
+          <section class="preview-pane" aria-labelledby="previewTitle">
+            <div class="panel-header">
+              <h2 id="previewTitle">Markdown</h2>
+              <div class="actions">
+                <button class="ghost-button" id="copyButton" type="button" disabled>Copy</button>
+                <button class="ghost-button" id="downloadButton" type="button" disabled>
+                  Download
+                </button>
+              </div>
+            </div>
+
+            <div class="preview-frame">
+              <textarea
+                id="markdownOutput"
+                spellcheck="false"
+                placeholder="Converted Markdown appears here."
+              ></textarea>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
