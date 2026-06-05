@@ -14,6 +14,18 @@ This checkout includes a personal local web app for converting uploaded PDFs to 
 
 On macOS, you can also double-click `Start MarkItDown Web.command`. Converted Markdown files are saved to `outputs/` and can be downloaded from the page.
 
+## Vercel Deployment
+
+This repo also includes Vercel routing and Python serverless functions:
+
+- `vercel.json` serves `webapp/index.html` at `/`
+- `/convert` rewrites to `api/convert.py`
+- `/health` rewrites to `api/health.py`
+
+In Vercel, import the GitHub repository and keep the Root Directory set to the repository root. Do not set it to `webapp`, or the API and routing config will be missing.
+
+Vercel Functions have small request and response payload limits, so use the local desktop server for larger PDFs.
+
 > [!IMPORTANT]
 > MarkItDown performs I/O with the privileges of the current process. Like open() or requests.get(), it will access resources that the process itself can access. Sanitize your inputs in untrusted environments, and call the narrowest `convert_*` function needed for your use case (e.g., `convert_stream()`, or `convert_local()`). See the [Security Considerations](#security-considerations) section of the documentation for more information.
 

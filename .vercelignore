@@ -1,0 +1,11 @@
+.venv
+.pytest_cache
+outputs
+webapp/.uploads
+webapp/server.log
+packages/markitdown/tests
+packages/markitdown-ocr
+packages/markitdown-mcp
+packages/markitdown-sample-plugin
+REDCapTechnicalOverview.pdf
+REDCap_IT_Requirements_Brief.pdf

@@ -34,7 +34,7 @@ function setBusy(isBusy) {
   convertButton.disabled = isBusy || !selectedFile;
   input.disabled = isBusy;
   convertButton.textContent = isBusy ? "Converting..." : "Convert";
-  serverStatus.textContent = isBusy ? "Working" : "Local";
+  serverStatus.textContent = isBusy ? "Working" : "Ready";
 }
 
 function setMessage(message, isError = false) {
@@ -120,7 +120,11 @@ form.addEventListener("submit", async (event) => {
       body: formData,
     });
 
-    const data = await response.json();
+    const contentType = response.headers.get("content-type") || "";
+    const data = contentType.includes("application/json")
+      ? await response.json()
+      : { error: await response.text() };
+
     if (!response.ok) {
       throw new Error(data.error || "Conversion failed.");
     }

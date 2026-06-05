@@ -1,0 +1,27 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/**/*.py": {
+      "maxDuration": 300,
+      "excludeFiles": "{.venv/**,outputs/**,packages/markitdown/tests/**,packages/markitdown-ocr/**,packages/markitdown-mcp/**,packages/markitdown-sample-plugin/**,**/__pycache__/**}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/webapp/index.html"
+    },
+    {
+      "source": "/static/:path*",
+      "destination": "/webapp/static/:path*"
+    },
+    {
+      "source": "/convert",
+      "destination": "/api/convert"
+    },
+    {
+      "source": "/health",
+      "destination": "/api/health"
+    }
+  ]
+}
