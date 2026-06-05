@@ -167,3 +167,8 @@ src/.DS_Store
 .DS_Store
 .cursorrules
 webapp/.uploads/
+
+# User-generated Markdown from the local web app can contain private PDF content.
+outputs/*.md
+!outputs/REDCapTechnicalOverview.md
+!outputs/REDCap_IT_Requirements_Brief.md
